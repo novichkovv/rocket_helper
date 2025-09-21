@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "lib": ["ESNext", "DOM"],
+    "jsx": "react-jsx",         // 👈 tells GoLand/TS service to allow JSX
+    "module": "ESNext",
+    "moduleResolution": "Node"
+  },
+  "exclude": ["node_modules", "dist"]
+}
