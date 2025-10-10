@@ -5,6 +5,14 @@
 This is a multi-platform program to generate .eng file for applications like [Open Rocket](https://openrocket.info/).
 It's written using Go + Wails + React, feel free to contribute or fork
 
+## Downloads
+
+| Platform                       | Download                                                                                                              |
+|--------------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| 🪟 Windows (x64)               | [Download](https://github.com/novichkovv/rocket_helper/releases/latest/download/Rocket.Engine.File.Generator.zip)     |
+| 🍏 macOS (Apple Silicon/Intel) | [Download](https://github.com/novichkovv/rocket_helper/releases/latest/download/Rocket.Engine.File.Generator.app.zip) |
+
+
 ## Usage
 
 To generate an .eng file, you need a CSV file with your engine torque data with two columns: time and torque in grams, comma separated.
@@ -22,3 +30,4 @@ to this in your browser, and you can call your Go code from devtools.
 You can build it yourself on your computer
 
 To build a redistributable, production mode package, use `wails build`.
+
