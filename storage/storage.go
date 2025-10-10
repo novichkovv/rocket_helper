@@ -129,6 +129,7 @@ func (s *Storage) GenerateDownloadEngineFile(id int) (string, error) {
 		return "", err
 	}
 	var sb strings.Builder
+	sb.WriteString(fmt.Sprintf("; %s\n", engine.Description))
 	sb.WriteString(fmt.Sprintf(
 		"%s %s %s %s %s %s %s \n%s",
 		engine.Name,

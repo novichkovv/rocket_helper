@@ -63,12 +63,12 @@ function TableView({setActiveView, setEditEngineId}) {
             if (result) {
                 const res_arr = result.split('/');
                 res_arr.pop();
-                toast.success(`✅ File is at ${result}`);
+                toast.info(`File is at ${result}`);
             } else {
-                toast.info("ℹ️ File saving cancelled by user.");
+                toast.info("File saving cancelled by user.");
             }
         } catch (err: any) {
-            toast.error("❌ Failed to generate .eng file: " + (err?.message ?? String(err)));
+            toast.error("Failed to generate .eng file: " + (err?.message ?? String(err)));
         }
     };
 
@@ -94,9 +94,9 @@ function TableView({setActiveView, setEditEngineId}) {
             </div>
             <div className="engine-table">
                 {null === engines || engines.length === 0 ? (
-                    <tr>
-                        <td colSpan={4} className="text-center">Create your first engine</td>
-                    </tr>
+                    <div className={"engine-row text-center"}>
+                        Create your first engine
+                    </div>
                 ) : (
                     engines.map(engine => (
                         <div className={"engine-row d-flex justify-content-between align-items-center"} key={engine.id}>

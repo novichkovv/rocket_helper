@@ -123,7 +123,6 @@
 }
 .edit-btn, .delete-btn {
     display: none;
-    /*margin: 0 3rem 0 0;*/
     padding: 0 5px;
     border: none;
     background: none;
@@ -212,6 +211,11 @@ label {
     color: #eeeff0 !important;
 }
 input.form-control, textarea.form-control, .csv-dropbox {
+    background-color: #1f2125 !important;
+    border: none !important;
+    color: #eeeff0;
+}
+input.form-control:focus, textarea.form-control:focus, .csv-dropbox:focus {
     background-color: #1f2125 !important;
     border: none !important;
     color: #eeeff0;
