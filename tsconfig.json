@@ -4,7 +4,8 @@
     "lib": ["ESNext", "DOM"],
     "jsx": "react-jsx",         // 👈 tells GoLand/TS service to allow JSX
     "module": "ESNext",
-    "moduleResolution": "Node"
+    "moduleResolution": "Node",
+    "allowSyntheticDefaultImports": true
   },
   "exclude": ["node_modules", "dist"]
 }

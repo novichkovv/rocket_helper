@@ -1,6 +1,7 @@
-export namespace main {
+export namespace storage {
 	
 	export class Engine {
+	    id: number;
 	    name: string;
 	    length: string;
 	    weight: string;
@@ -9,6 +10,7 @@ export namespace main {
 	    delays: string;
 	    propellant_weight: string;
 	    manufacturer: string;
+	    fileName?: string;
 	
 	    static createFrom(source: any = {}) {
 	        return new Engine(source);
@@ -16,6 +18,7 @@ export namespace main {
 	
 	    constructor(source: any = {}) {
 	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.id = source["id"];
 	        this.name = source["name"];
 	        this.length = source["length"];
 	        this.weight = source["weight"];
@@ -24,6 +27,7 @@ export namespace main {
 	        this.delays = source["delays"];
 	        this.propellant_weight = source["propellant_weight"];
 	        this.manufacturer = source["manufacturer"];
+	        this.fileName = source["fileName"];
 	    }
 	}
 

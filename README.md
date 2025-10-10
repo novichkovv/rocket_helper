@@ -2,10 +2,14 @@
 
 ## About
 
-This is the official Wails React template.
+This is a multi-platform program to generate .eng file for applications like [Open Rocket](https://openrocket.info/).
+It's written using Go + Wails + React, feel free to contribute or fork
 
-You can configure the project by editing `wails.json`. More information about the project settings can be found
-here: https://wails.io/docs/reference/project-config
+## Usage
+
+To generate an .eng file, you need a CSV file with your engine torque data with two columns: time and torque in grams, comma separated.
+
+Fill in the form with engine details and upload CSV file. Then you can download the .eng file and upload it to Open Rocket
 
 ## Live Development
 
@@ -15,5 +19,6 @@ and have access to your Go methods, there is also a dev server that runs on http
 to this in your browser, and you can call your Go code from devtools.
 
 ## Building
+You can build it yourself on your computer
 
 To build a redistributable, production mode package, use `wails build`.

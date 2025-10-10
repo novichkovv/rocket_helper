@@ -1,37 +1,42 @@
 import {useState} from 'react';
-import logo from './assets/images/logo-universal.png';
 import './App.css';
-import {Greet} from "../wailsjs/go/main/App";
-import Sidebar from "./components/Sidebar";
-import TableView from "./views/TableView";
-import FormView from "./views/EngineFormView";
+import TableView from "./views/EngGenerator/TableView.js";
+import FormView from "./views/EngGenerator/EngineFormView.js";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 
 function App() {
-    const [resultText, setResultText] = useState("Please go fuck yourself 🖕");
-    const [name, setName] = useState('');
-    const updateName = (e) => setName(e.target.value);
-    const updateResultText = (result) => setResultText(result);
-
-    function greet() {
-        Greet(name).then(updateResultText);
-    }
-
-    const [activeView, setActiveView] = useState("table"); // "table" or "form"
+    const [activeView, setActiveView] = useState("table");
     const [rows, setRows] = useState([]);
+    const [editEngineId, setEditEngineId] = useState(null);
 
     const addRow = (row) => setRows([...rows, row]);
 
     return (
-        <div className="d-flex vh-100">
-            <Sidebar setActiveView={setActiveView} />
-
-            <div className="flex-grow-1 p-4">
+        <div className="d-flex flex-column vh-100">
+            {/*<header className="p-2 d-flex align-items-center justify-content-between">*/}
+            {/*    <h4 className="m-0">Open Rocket</h4>*/}
+            {/*</header>*/}
+            <main className="flex-grow-1 d-flex flex-column p-4" style={{ overflow: "auto" }}>
                 {activeView === "table" && (
-                    <TableView rows={rows} setActiveView={setActiveView} />
+                    <TableView
+                        rows={rows}
+                        setActiveView={setActiveView}
+                        setEditEngineId={setEditEngineId}
+                    />
                 )}
-                {activeView === "form" && <FormView addRow={addRow} />}
-            </div>
+                {activeView === "form" && (
+                    <FormView
+                        addRow={addRow}
+                        setActiveView={setActiveView}
+                        editEngineId={editEngineId}
+                    />
+                )}
+            </main>
+            <ToastContainer position="top-right" autoClose={3000} />
         </div>
+
     )
 }
 

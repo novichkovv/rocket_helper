@@ -2,21 +2,15 @@ package main
 
 import (
 	"context"
-	"fmt"
+	"frontend/storage"
+	"os"
+
+	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
-type Engine struct {
-	Name             string `json:"name"`
-	Length           string `json:"length"`
-	Weight           string `json:"weight"`
-	Description      string `json:"description"`
-	Diameter         string `json:"diameter"`
-	Delays           string `json:"delays"`
-	PropellantWeight string `json:"propellant_weight"`
-	Manufacturer     string `json:"manufacturer"`
-}
 type App struct {
-	ctx context.Context
+	ctx     context.Context
+	storage *storage.Storage
 }
 
 func NewApp() *App {
@@ -24,12 +18,64 @@ func NewApp() *App {
 }
 func (a *App) startup(ctx context.Context) {
 	a.ctx = ctx
+	store, err := storage.NewStorage("RocketHelper")
+	if err != nil {
+		panic(err)
+	}
+	a.storage = store
 }
-func (a *App) Greet(name string) string {
-	return fmt.Sprintf("Mr %s, thank you for going fuck yourself 🖕", name)
+
+func (a *App) SaveEngine(e storage.Engine) (string, error) {
+	_, err := a.storage.SaveEngine(&e)
+	if err != nil {
+		return "", err
+	}
+	return "Engine saved!", nil
 }
-func (a *App) SaveEngine(engine Engine) (string, error) {
-	fmt.Printf("Received engine: %+v\n", engine)
-	// here you could save to file, DB, or return generated CSV path
-	return "Engine saved successfully!", nil
+
+func (a *App) UpdateEngine(id int, e storage.Engine) (string, error) {
+	_, err := a.storage.UpdateEngine(id, &e)
+	if err != nil {
+		return "", err
+	}
+	return "Engine updated!", nil
+}
+
+func (a *App) ListEngines() ([]storage.Engine, error) {
+	return a.storage.ListEngines()
+}
+
+func (a *App) DeleteEngine(id int) ([]storage.Engine, error) {
+	return a.storage.DeleteEngine(id)
+}
+
+func (a *App) GetDBPath() string {
+	return a.storage.DBPath()
+}
+
+func (a *App) GetEngine(id int) (*storage.Engine, error) {
+	return a.storage.GetEngine(id)
+}
+
+func (a *App) GenerateDownloadEngineFile(id int) (string, error) {
+	return a.storage.GenerateDownloadEngineFile(id)
+}
+
+func (a *App) SaveFileFromString(content string, defaultFilename string) (string, error) {
+	filePath, err := runtime.SaveFileDialog(a.ctx, runtime.SaveDialogOptions{
+		DefaultFilename: defaultFilename + ".eng",
+		Title:           "Save File",
+	})
+	if err != nil {
+		return "", err
+	}
+	if filePath == "" {
+		return "", nil
+	}
+
+	err = os.WriteFile(filePath, []byte(content), 0644)
+	if err != nil {
+		return "", err
+	}
+	return filePath, nil
 }

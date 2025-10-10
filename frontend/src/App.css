@@ -33,8 +33,8 @@
 }
 
 .input-box .btn:hover {
-    background-image: linear-gradient(to top, #cfd9df 0%, #e2ebf0 100%);
-    color: #333333;
+    background-image: linear-gradient(to top, #133040 0%, #0d2432 100%);
+    color: #dcd9d9;
 }
 
 .input-box .input {
@@ -44,18 +44,37 @@
     height: 30px;
     line-height: 30px;
     padding: 0 10px;
-    background-color: rgba(240, 240, 240, 1);
+    background-color:  #133040;
     -webkit-font-smoothing: antialiased;
 }
 
 .input-box .input:hover {
     border: none;
-    background-color: rgba(255, 255, 255, 1);
+    background-color: #133040;
 }
 
 .input-box .input:focus {
     border: none;
-    background-color: rgba(255, 255, 255, 1);
+    background-color: #133040;
+}
+
+.create-btn {
+    background-color: #2a4665 !important;
+    color: #96b3d3 !important;
+}
+
+.create-btn:hover {
+    background-color: #35587d !important;
+    color: #84a2c3 !important;
+}
+
+.danger-btn {
+    background-color: #705050 !important;
+    color: #bdaaaa !important;
+}
+.danger-btn:hover {
+    background-color: #8c6464 !important;
+    color: #baa2a2 !important;
 }
 
 .app-container {
@@ -91,14 +110,109 @@
     overflow: auto;
 }
 
-.data-table {
+.engine-table {
+    background-color: #282c32;
+    color: #e9e9ea;
     width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
+}
+.engine-row {
+    padding: 0.7rem 0.7rem 0.7rem 3rem;
+}
+.engine-row:hover {
+    background-color: #1f2125;
+}
+.edit-btn, .delete-btn {
+    display: none;
+    /*margin: 0 3rem 0 0;*/
+    padding: 0 5px;
+    border: none;
+    background: none;
+    color: #b1b3b4;
+}
+.edit-btn:hover, .delete-btn:hover {
+    color: #0b58ca;
 }
 
-.data-table th,
-.data-table td {
-    border: 1px solid #ccc;
-    padding: 0.5rem;
+.delete-btn {
+    margin: 0 3rem 0 0;
+}
+.edit-btn {
+    margin-right: 1rem;
+}
+.engine-row:hover .edit-btn, .engine-row:hover .delete-btn {
+    display: inline-block;
+}
+.manufacturer {
+    margin-right: 10px;
+    color: #dadadb;
+    font-weight: bolder;
+}
+.engine-name-block {
+    cursor: pointer;
+}
+.engine-name {
+    color: #b1b3b4;
+}
+.download-btn {
+    background-color: #6c757d !important;
+    color: #eeeff0 !important;
+}
+.download-btn:hover {
+    background-color: #5c92b8 !important;
+}
+.edit-btn {
+
+}
+.delete-btn {
+
+}
+.no-csv {
+    color: #eeeff0 !important;
+    font-size: 0.8rem !important;
+    margin-right: 5px;
+}
+.modal-content {
+    background-color: #363b42 !important;
+    color: #eeeff0;
+    border: none !important;
+    border-radius: 5px !important;
+}
+.modal-header {
+    color: #eeeff0;
+    border: none !important;
+}
+.modal-body {
+    border: none !important;
+    color: #eeeff0;
+}
+.modal-footer {
+    border: none !important;
+}
+.modal {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+}
+.btn-close {
+    color: #eeeff0 !important;
+}
+
+.card {
+    background-color: #363b42 !important;
+    color: #eeeff0;
+    border: none !important;
+    border-radius: 5px !important;
+}
+.card-header {
+    border: none !important;
+}
+
+.card-header h2 {
+    color: #eeeff0;
+}
+label {
+    color: #eeeff0 !important;
+}
+input.form-control, textarea.form-control, .csv-dropbox {
+    background-color: #1f2125 !important;
+    border: none !important;
+    color: #eeeff0;
 }

@@ -6,10 +6,16 @@ html {
 
 body {
     margin: 0;
-    color: white;
-    font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    color: #e5e6e7 !important;
+    font-family: "JosefinSans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
     "Oxygen", "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
+    sans-serif !important;
+    background-color: #363b42 !important;
+}
+
+header {
+    background-color: #1f2125 !important;
+    color: #acaeb1 !important;
 }
 
 @font-face {
@@ -18,6 +24,30 @@ body {
     font-weight: 400;
     src: local(""),
     url("assets/fonts/nunito-v16-latin-regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Menlo";
+    font-style: normal;
+    font-weight: 400;
+    src: local(""),
+    url("assets/fonts/Menlo-Regular.woff") format("woff2");
+}
+
+@font-face {
+    font-family: "JosefinSans";
+    font-style: normal;
+    font-weight: 400;
+    src: local(""),
+    url("assets/fonts/Josefin_Sans/JosefinSans-VariableFont_wght.ttf") format("woff2");
+}
+
+@font-face {
+    font-family: "JosefinSans-Italic";
+    font-style: normal;
+    font-weight: 400;
+    src: local(""),
+    url("assets/fonts/Josefin_Sans/JosefinSans-Italic-VariableFont_wght.ttf") format("woff2");
 }
 
 #app {
