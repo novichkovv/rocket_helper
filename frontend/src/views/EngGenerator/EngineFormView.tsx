@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useState} from "react";
 import {FileRejection, useDropzone} from "react-dropzone";
-import {GetEngine, SaveEngine, UpdateEngine} from "../../../wailsjs/go/main/App";
+import {GetEngine, SaveEngine, UpdateEngine } from "../../../wailsjs/go/main/App";
 
 type Props = {
     setActiveView: (view: string) => void;
