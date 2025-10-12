@@ -7,10 +7,10 @@ It's written using Go + Wails + React, feel free to contribute or fork
 
 ## Downloads
 
-| Platform                       | Download                                                                                                              |
-|--------------------------------|-----------------------------------------------------------------------------------------------------------------------|
-| 🪟 Windows (x64)               | [Download](https://github.com/novichkovv/rocket_helper/releases/latest/download/Rocket.Engine.File.Generator.zip)     |
-| 🍏 macOS (Apple Silicon/Intel) | [Download](https://github.com/novichkovv/rocket_helper/releases/latest/download/Rocket.Engine.File.Generator.app.zip) |
+| Platform                 | Download                                                                                                              |
+|--------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| 🪟 Windows (x64)         | [Download](https://github.com/novichkovv/rocket_helper/releases/latest/download/Rocket.Engine.File.Generator.zip)     |
+| 🍏 macOS (Apple Silicon) | [Download](https://github.com/novichkovv/rocket_helper/releases/latest/download/Rocket.Engine.File.Generator.app.zip) |
 
 
 ## Usage
