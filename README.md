@@ -15,7 +15,7 @@ It's written using Go + Wails + React, feel free to contribute or fork
 
 ## Usage
 
-To generate an .eng file, you need a CSV file with your engine torque data with two columns: time in S and torque in N, comma separated.
+To generate an .eng file, you need a CSV file with your engine torque data with two columns: time in seconds and torque in Newtons, comma separated.
 
 Fill in the form with engine details and upload CSV file. Then you can download the .eng file and upload it to Open Rocket
 
