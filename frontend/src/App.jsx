@@ -15,9 +15,6 @@ function App() {
 
     return (
         <div className="d-flex flex-column vh-100">
-            {/*<header className="p-2 d-flex align-items-center justify-content-between">*/}
-            {/*    <h4 className="m-0">Open Rocket</h4>*/}
-            {/*</header>*/}
             <main className="flex-grow-1 d-flex flex-column p-4" style={{ overflow: "auto" }}>
                 {activeView === "table" && (
                     <TableView

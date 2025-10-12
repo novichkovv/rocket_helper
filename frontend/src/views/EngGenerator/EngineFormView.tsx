@@ -25,6 +25,7 @@ function FormView({ setActiveView, editEngineId }: Props) {
     const [message, setMessage] = useState<string | null>(null);
     const [hasCsv, setHasCsv] = useState(false);
     const [engineHasCsv, setEngineHasCsv] = useState(false);
+    const [propellerWeightError, setPropellerWeightError] = useState(false);
 
     useEffect(() => {
         if (!editEngineId) return;
@@ -107,8 +108,11 @@ function FormView({ setActiveView, editEngineId }: Props) {
         }
 
         try {
-            // Build payload; only include fileName if file exists
             const payload: any = { ...formData };
+            if(payload.propellant_weight >= payload.weight) {
+                setPropellerWeightError(true);
+                return;
+            }
             if (hasCsv && file) {
                 let csv=  await file.text();
                 csv = csv.replaceAll(',', ' ');
@@ -182,6 +186,7 @@ function FormView({ setActiveView, editEngineId }: Props) {
                                 <div className="col-md-3" title="Propellant Weight">
                                     <label className="form-label" htmlFor="propellant_weight">Propellant Weight (g)*</label>
                                     <input className="form-control" type="text" id="propellant_weight" name="propellant_weight" required value={formData.propellant_weight} onChange={updateField} />
+                                    {propellerWeightError && <div className="text-danger mt-2">Propeller weight must be less than engine weight</div>}
                                 </div>
                             </div>
                             <div className="row mb-3" title="You can upload your CSV file with results of measuring the engine torque later, if you haven't tested it yet">
