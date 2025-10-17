@@ -12,7 +12,11 @@ It's written using Go + Wails + React, feel free to contribute or fork
 | 🪟 Windows (x64)         | [Download](https://github.com/novichkovv/rocket_helper/releases/latest/download/Rocket.Engine.File.Generator.zip)     |
 | 🍏 macOS (Apple Silicon) | [Download](https://github.com/novichkovv/rocket_helper/releases/latest/download/Rocket.Engine.File.Generator.app.zip) |
 
-
+I haven't notarized the app in Apple, so in order to make the macOS version work, you need to run the following command in your terminal once:
+```
+xattr -cr "/Applications/Rocket Engine File Generator.app"
+```
+Change path prior to running the command if the app is not in your Applications folder
 ## Usage
 
 To generate an .eng file, you need a CSV file with your engine torque data with two columns: time in seconds and torque in Newtons, comma separated.
